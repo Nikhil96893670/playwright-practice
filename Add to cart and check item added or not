@@ -1,0 +1,25 @@
+const {test, expect} = require ('@playwright/test');
+
+test ('task 2: verify product page', async ({page}) => {
+    //login
+    await page.goto("https://www.saucedemo.com/");
+    await page.fill('#user-name', 'standard_user');
+    await page.fill('#password', 'secret_sauce');
+    await page.click('#login-button');
+    await page.waitForSelector('.inventory_list');
+    
+    // Ab add to cart
+    console.log("Finding Add to cart button...");
+    let addToCartButton = page.locator('[data-test="add-to-cart-sauce-labs-backpack"]');
+    
+    console.log("Clicking Add to cart...");
+    await addToCartButton.click();
+    
+    console.log("Checking cart badge...");
+    let cartBadge = await page.textContent('.shopping_cart_badge');
+    console.log("Cart items:", cartBadge);
+    
+    expect(cartBadge).toBe('1');
+    
+    console.log("✅ Product added to cart!");
+});
