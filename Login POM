@@ -1,0 +1,36 @@
+class LoginPage {
+    constructor(page) {
+        this.page = page;
+        
+        // Selectors
+        this.usernameField = '#user-name';
+        this.passwordField = '#password';
+        this.loginButton = '#login-button';
+        this.inventoryList = '.inventory_list';
+    }
+    
+    // Go to website
+    async goto() {
+        await this.page.goto("https://www.saucedemo.com/");
+        console.log("✅ Website opened");
+    }
+    
+    // Login method
+    async login(username, password) {
+        console.log("Filling username...");
+        await this.page.fill(this.usernameField, username);
+        
+        console.log("Filling password...");
+        await this.page.fill(this.passwordField, password);
+        
+        console.log("Clicking login button...");
+        await this.page.click(this.loginButton);
+        
+        console.log("Waiting for page to load...");
+        await this.page.waitForSelector(this.inventoryList);
+        
+        console.log("✅ Login successful");
+    }
+}
+
+module.exports = LoginPage;
